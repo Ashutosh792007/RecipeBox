@@ -1,0 +1,33 @@
+:root {
+  --orange: #ff6b1a;
+  --orange-hover: #e85a0c;
+  --orange-soft: #fff1e6;
+  --cream: #faf4ea;
+  --cream-dark: #f2e8d9;
+  --forest: #1c352d;
+  --green: #23864b;
+  --red: #d12c2c;
+  --ink: #1e2926;
+  --muted: #5c6662;
+  --border: #ebe2d5;
+  --surface: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  background-color: #ffffff;
+  color: var(--ink);
+  line-height: 1.5;
+  min-block-size: 100dvb;
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 445 175" width="445" height="175" role="img" aria-label="Recipe Box Logo">
+  <defs>
+    <style>
+      
+      .title-recipe {
+        font-family: 'Pacifico', 'Brush Script MT', cursive;
+        font-size: 58px;
+      }
+      .title-box {
+        font-family: 'Fraunces', 'Georgia', serif;
+        font-weight: 800;
+        font-size: 64px;
+        letter-spacing: 0.5px;
+      }
+    </style>
+  </defs>
+
+  
+  <g fill="#B88B58">
+    <circle cx="14" cy="112" r="2.6" />
+    <circle cx="21" cy="100" r="1.8" />
+    <circle cx="18" cy="123" r="1.5" />
+    <circle cx="24" cy="116" r="2" />
+  </g>
+
+  
+  <g id="recipe-box-icon">
+    
+    <polygon points="28,67 66,82 167,56 150,86 36,86" fill="#5D4127" />
+
+    
+    <polygon points="22,54 126,28 164,45 62,71" fill="#D9AE7C" />
+    <polygon points="22,54 62,71 66,82 28,67" fill="#AD7E4C" />
+    <polygon points="62,71 164,45 167,56 66,82" fill="#BA8B57" />
+
+    
+    <polygon points="36,86 138,62 184,82 82,106" fill="#6B4C2E" />
+
+    
+    <g>
+      <polygon points="50,70 132,50 136,105 54,122" fill="#F8F3E8" stroke="#E2D7C3" stroke-width="1" />
+      
+      <path d="M116,60 c-2,-3 -6,-2 -6,1 c0,3 6,6 6,6 c0,0 6,-3 6,-6 c0,-3 -4,-4 -6,-1 z" fill="#C96D50" />
+      
+      <g transform="translate(65, 86) rotate(-10)">
+        <rect x="-2" y="4" width="4" height="16" rx="2" fill="#D9824C" />
+        <ellipse cx="0" cy="-4" rx="5.5" ry="9" fill="none" stroke="#859B74" stroke-width="1.3" />
+        <ellipse cx="0" cy="-4" rx="2.5" ry="9" fill="none" stroke="#859B74" stroke-width="1.2" />
+      </g>
+    </g>
+
+    
+    <g>
+      <polygon points="68,75 152,55 156,108 72,126" fill="#FCF9F2" stroke="#E2D7C3" stroke-width="1" />
+      
+      <circle cx="136" cy="67" r="5" fill="#E3A84B" />
+      
+      <g transform="translate(83, 92) rotate(-6)">
+        <rect x="-2" y="4" width="4" height="16" rx="2" fill="#C96D50" />
+        <ellipse cx="0" cy="-4" rx="5.5" ry="9" fill="none" stroke="#2C353F" stroke-width="1.3" />
+        <ellipse cx="0" cy="-4" rx="2.5" ry="9" fill="none" stroke="#2C353F" stroke-width="1.2" />
+      </g>
+    </g>
+
+    
+    <g>
+      <polygon points="88,80 172,60 175,110 91,130" fill="#FFFDF8" stroke="#E2D7C3" stroke-width="1" />
+      
+      <g transform="translate(104, 96) rotate(-8)" fill="#525B66">
+        <rect x="-1.5" y="1" width="3" height="16" rx="1.5" />
+        <path d="M-4.5,-10 v7 c0,2.5 2,4 4.5,4 s4.5,-1.5 4.5,-4 v-7 h-1.6 v6 h-1.4 v-6 h-1.5 v6 h-1.5 v-6 h-1.4 v6 h-1.6 z" />
+      </g>
+      
+      <line x1="117" y1="84" x2="142" y2="78" stroke="#C96D50" stroke-width="2.6" stroke-linecap="round" />
+      <line x1="118" y1="91" x2="147" y2="84" stroke="#CBBBA0" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="119" y1="97" x2="144" y2="91" stroke="#CBBBA0" stroke-width="1.8" stroke-linecap="round" />
+      
+      <g transform="translate(158, 78) rotate(10)" fill="#789268">
+        <path d="M0,10 Q0,0 1,-10" stroke="#667D56" stroke-width="1.4" fill="none" />
+        <ellipse cx="-4" cy="-3" rx="3.2" ry="1.8" transform="rotate(-30 -4 -3)" />
+        <ellipse cx="4" cy="-5" rx="3.2" ry="1.8" transform="rotate(30 4 -5)" />
+        <ellipse cx="-3" cy="3" rx="3" ry="1.7" transform="rotate(-25 -3 3)" />
+        <ellipse cx="4" cy="1" rx="3" ry="1.7" transform="rotate(25 4 1)" />
+      </g>
+    </g>
+
+    
+    
+    <polygon points="36,86 82,106 82,166 36,146" fill="#BD8E5A" />
+    
+    <polygon points="82,106 184,82 184,142 82,166" fill="#D5A672" />
+    
+    <polyline points="36,86 82,106 184,82" fill="none" stroke="#E5BE8F" stroke-width="1.5" stroke-linejoin="round" />
+    
+    <line x1="82" y1="106" x2="82" y2="166" stroke="#AA7C4A" stroke-width="1.2" />
+
+    
+    <g transform="translate(133, 108) rotate(-13.2)">
+      <rect x="-17" y="-5" width="34" height="10" rx="5" fill="#5D4127" />
+      <path d="M-14,4 h28" stroke="#E4BD8E" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
+    </g>
+
+    
+    <g fill="#9E7040" opacity="0.7">
+      <circle cx="164" cy="134" r="1.4" />
+      <circle cx="171" cy="128" r="1.8" />
+      <circle cx="176" cy="135" r="1.2" />
+      <circle cx="155" cy="140" r="1.3" />
+      <circle cx="168" cy="139" r="1.1" />
+    </g>
+  </g>
+
+  
+  <g id="recipe-box-text">
+    <text x="196" y="88" class="title-recipe">
+      <tspan fill="#C96D50">Re</tspan><tspan fill="#859B74">cipe</tspan>
+    </text>
+    <text x="200" y="152" class="title-box" fill="#2C353F">Box</text>
+  </g>
+
+  
+  <g transform="translate(278, 36) rotate(-26)" stroke="#667D56" stroke-linecap="round" fill="none">
+    <path d="M0,12 Q22,5 44,2" stroke-width="2" />
+    <path d="M10,9 L15,1 M18,7 L24,-1 M26,5 L32,-2 M34,3 L40,-3" stroke-width="1.8" />
+    <path d="M12,9 L20,13 M21,7 L29,11 M29,5 L37,9 M37,3 L44,6" stroke-width="1.8" />
+  </g>
+
+  
+  <path d="M398,116 c-3,-5 -10,-4 -10,2 c0,6 10,12 10,12 c0,0 10,-6 10,-12 c0,-6 -7,-7 -10,-2 z" fill="#C96D50" transform="rotate(14 398 122)" />
+
+  <g>
+    <circle cx="195" cy="38" r="2.2" fill="#B88B58" />
+    <circle cx="204" cy="44" r="1.6" fill="#C96D50" />
+    <circle cx="192" cy="54" r="2.4" fill="#859B74" />
+    <circle cx="352" cy="36" r="2.6" fill="#C96D50" />
+    <circle cx="362" cy="40" r="1.6" fill="#B88B58" />
+    <circle cx="384" cy="142" r="2.4" fill="#B88B58" />
+    <circle cx="395" cy="148" r="1.8" fill="#859B74" />
+    <circle cx="399" cy="136" r="1.5" fill="#B88B58" />
+  </g>
+</svg>
