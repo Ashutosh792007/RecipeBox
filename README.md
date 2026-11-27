@@ -2,9 +2,11 @@
 
 A beginner-friendly React + Vite recipe app built for **Week 1** of the SkillMe Frontend Engineer Virtual Internship (**Components, Props, Lists & Keys**).
 
-## Demo Video
+## Demo
 
-- [Watch Demo Recording (MP4)](./demo/screen-recording.mp4)
+![RecipeBox Demo](./demo/demo.gif)
+
+- [Download Full-Resolution Demo (MP4)](./demo/screen-recording.mp4)
 
 ## Features
 
