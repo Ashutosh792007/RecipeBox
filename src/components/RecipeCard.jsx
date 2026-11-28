@@ -1,3 +1,6 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faHeart as faSolidHeart } from "@fortawesome/free-solid-svg-icons";
+import { faHeart as faRegularHeart } from "@fortawesome/free-regular-svg-icons";
 import IngredientList from "./IngredientsList.jsx";
 
 // Maps each category to a pastel pill color class
@@ -17,7 +20,7 @@ function RecipeCard({ recipe, index, isLiked, onToggleLike, onSelect }) {
   return (
     <article className="card" style={{ "--i": index }}>
       {/* Left Thumbnail Photo */}
-      <div className="card-media">
+      <div className="card-media" id={`card-media-${recipe.id}`}>
         {image ? (
           <img
             src={image}
@@ -45,13 +48,17 @@ function RecipeCard({ recipe, index, isLiked, onToggleLike, onSelect }) {
               aria-label={isLiked ? `Unlike ${name}` : `Like ${name}`}
               aria-pressed={isLiked}
             >
-              {isLiked ? "♥" : "♡"}
+              <FontAwesomeIcon
+                icon={isLiked ? faSolidHeart : faRegularHeart}
+                aria-hidden="true"
+              />
             </button>
           </div>
 
           <h3>
             <button
               type="button"
+              id={`card-trigger-${recipe.id}`}
               className="card-trigger"
               onClick={() => onSelect(recipe)}
             >

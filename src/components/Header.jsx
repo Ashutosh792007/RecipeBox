@@ -1,40 +1,18 @@
 import heroImg from "../assets/hero.png";
-import logoImg from "../assets/RecipeBoxLogo.png";
+import Navbar from "./Navbar";
 
-function Header({ likedCount, search, onSearchChange }) {
+function Header({ likedCount, search, onSearchChange, onNavigate }) {
   return (
     <header className="site-header" id="home">
       {/* Hero Background Image */}
       <img src={heroImg} alt="" className="hero-bg-img" aria-hidden="true" />
       <div className="hero-scrim" aria-hidden="true" />
 
-      {/* Top Floating Navbar */}
-      <nav className="navbar" aria-label="Main navigation">
-        <a href="#home" className="nav-brand">
-          <img src={logoImg} alt="RecipeBox" className="nav-logo" />
-        </a>
-
-        <div className="nav-links">
-          <a href="#home" className="nav-link active">
-            Home
-          </a>
-          <a href="#recipes" className="nav-link">
-            Recipes
-          </a>
-          <a href="#about" className="nav-link">
-            About
-          </a>
-        </div>
-
-        <span
-          className={likedCount > 0 ? "nav-count has-likes" : "nav-count"}
-          aria-live="polite"
-          title="Liked recipes"
-        >
-          <span aria-hidden="true">{likedCount > 0 ? "♥" : "♡"}</span>{" "}
-          {likedCount}
-        </span>
-      </nav>
+      <Navbar
+        activePage="home"
+        likedCount={likedCount}
+        onNavigate={onNavigate}
+      />
 
       {/* Hero Content */}
       <div className="hero-banner">

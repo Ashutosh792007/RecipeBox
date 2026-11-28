@@ -1,0 +1,22 @@
+{
+  "name": "RecipeBox — Home Recipes",
+  "short_name": "RecipeBox",
+  "description": "Simple, tasty, homemade recipes with step-by-step cooking guidance.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf3",
+  "theme_color": "#ff6b1a",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "./logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

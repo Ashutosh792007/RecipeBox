@@ -12,9 +12,13 @@ A beginner-friendly React + Vite recipe app built for **Week 1** of the SkillMe 
 
 - **Reusable Components & Props**: `Header`, `RecipeCard`, `IngredientList`, and `RecipeDashboard` receive all recipe data cleanly through props.
 - **Responsive Recipe Grid**: Displays 8 everyday home recipes from `src/data/recipes.js` with photos, cooking time, category pills, `Veg` / `Non-veg` badges, and truncated ingredient previews (`+N more`).
-- **Live Search & Diet Toggle**: Search by recipe name, category, or ingredient, and filter with the `All` / `Veg` / `Non-veg` toggle.
-- **Real-Time Favorites Counter**: Like or unlike recipes directly on any card or in the detail view with a live navbar heart count.
+- **Live Search & Combined Filters**: Search by recipe name, category, or ingredient, toggle categories (`Snack`, `Healthy`, `Breakfast`, `Lunch`, `Drink`), filter by **Veg / Non-veg** or **Max Cooking Time** inside the **Filter** menu, and toggle **Showing Favourites**.
+- **Real-Time Favorites Counter**: Like or unlike recipes directly on any card or in the detail view with Font Awesome hearts and a live navbar heart count.
 - **Full-Page Recipe View**: Clicking any recipe opens a clean recipe page (without the navbar) showing the full photo, stats, all ingredients, and numbered step-by-step cooking instructions.
+
+## Live Demo
+
+- **GitHub Pages:** https://ashutosh792007.github.io/RecipeBox/
 
 ## Project Structure
 

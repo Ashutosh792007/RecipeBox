@@ -1,12 +1,24 @@
 import { useEffect, useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faCheck,
+  faChevronLeft,
+  faChevronRight,
+  faHeart as faSolidHeart,
+  faPlay,
+  faRotateRight,
+} from "@fortawesome/free-solid-svg-icons";
+import { faHeart as faRegularHeart } from "@fortawesome/free-regular-svg-icons";
 
 function RecipeDashboard({ recipe, isLiked, onToggleLike, onBack }) {
   const [activeStep, setActiveStep] = useState(null);
+  const [cookingDone, setCookingDone] = useState(false);
 
-  // Scroll to top when opening a recipe and allow pressing Escape to go back
+  const totalSteps = recipe.steps.length;
+  const isCooking = activeStep !== null;
+
+  // Allow pressing Escape to return to the recipe list
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
         onBack();
@@ -18,19 +30,53 @@ function RecipeDashboard({ recipe, isLiked, onToggleLike, onBack }) {
   }, [onBack]);
 
   function handleStartCooking() {
+    setCookingDone(false);
     setActiveStep(0);
     document
       .getElementById("instructions-card")
       ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+  function handleNextStep() {
+    if (activeStep === null) return;
+    if (activeStep + 1 < totalSteps) {
+      setActiveStep(activeStep + 1);
+    } else {
+      setCookingDone(true);
+    }
+  }
+
+  function handlePrevStep() {
+    if (cookingDone) {
+      setCookingDone(false);
+      setActiveStep(totalSteps - 1);
+      return;
+    }
+    if (activeStep > 0) {
+      setActiveStep(activeStep - 1);
+    }
+  }
+
+  function handleSelectStep(index) {
+    setCookingDone(false);
+    setActiveStep(index);
+  }
+
+  const completedCount = cookingDone
+    ? totalSteps
+    : isCooking
+      ? activeStep + 1
+      : 0;
+  const progressPercent = Math.round((completedCount / totalSteps) * 100);
+
   return (
-    <div className="recipe-page">
+    <div className="recipe-page" id="recipe-detail-view">
       <div className="recipe-page-inner">
         {/* Back Button (No Navbar) */}
         <div className="back-bar">
           <button type="button" className="back-btn" onClick={onBack}>
-            ← Back to Recipes
+            <FontAwesomeIcon icon={faChevronLeft} aria-hidden="true" />
+            <span>Back to Recipes</span>
           </button>
         </div>
 
@@ -65,7 +111,9 @@ function RecipeDashboard({ recipe, isLiked, onToggleLike, onBack }) {
               </span>
             </div>
 
-            <h1>{recipe.name}</h1>
+            <h1 id="detail-heading" tabIndex={-1}>
+              {recipe.name}
+            </h1>
             <p className="detail-desc">{recipe.description}</p>
 
             <div className="detail-meta-strip">
@@ -106,7 +154,10 @@ function RecipeDashboard({ recipe, isLiked, onToggleLike, onBack }) {
                 className="start-btn"
                 onClick={handleStartCooking}
               >
-                ▶ Start Cooking
+                <FontAwesomeIcon icon={faPlay} aria-hidden="true" />
+                <span>
+                  {isCooking ? "Restart Cooking" : "Start Cooking"}
+                </span>
               </button>
 
               <button
@@ -118,13 +169,16 @@ function RecipeDashboard({ recipe, isLiked, onToggleLike, onBack }) {
                 }
                 aria-pressed={isLiked}
               >
-                {isLiked ? "♥" : "♡"}
+                <FontAwesomeIcon
+                  icon={isLiked ? faSolidHeart : faRegularHeart}
+                  aria-hidden="true"
+                />
               </button>
             </div>
           </div>
         </section>
 
-        {/* Bottom 2-Card Layout: Ingredients + Connected Instructions */}
+        {/* Bottom 2-Card Layout: Ingredients + Interactive Step-by-Step Instructions */}
         <div className="detail-grid">
           <section className="detail-card ingredients-card">
             <div className="detail-card-title">
@@ -138,7 +192,7 @@ function RecipeDashboard({ recipe, isLiked, onToggleLike, onBack }) {
               {recipe.ingredients.map((item) => (
                 <li key={item}>
                   <span className="ing-check" aria-hidden="true">
-                    ✓
+                    <FontAwesomeIcon icon={faCheck} />
                   </span>
                   <span>{item}</span>
                 </li>
@@ -160,21 +214,120 @@ function RecipeDashboard({ recipe, isLiked, onToggleLike, onBack }) {
               <span className="happy-note">Happy Cooking! ♡</span>
             </div>
 
+            {/* Step-by-Step Interactive Cooking Mode Controls */}
+            {isCooking && (
+              <div className="cooking-bar" aria-live="polite">
+                <div className="cooking-progress-head">
+                  <strong>
+                    {cookingDone
+                      ? "All steps completed!"
+                      : `Step ${activeStep + 1} of ${totalSteps}`}
+                  </strong>
+                  <span>{progressPercent}%</span>
+                </div>
+
+                <div className="cooking-progress-track" aria-hidden="true">
+                  <div
+                    className="cooking-progress-fill"
+                    style={{ inlineSize: `${progressPercent}%` }}
+                  />
+                </div>
+
+                {cookingDone ? (
+                  <div className="cooking-done-banner">
+                    <p>🎉 Your {recipe.name} is ready to serve!</p>
+                    <div className="cooking-controls">
+                      <button
+                        type="button"
+                        className="step-nav-btn secondary"
+                        onClick={handlePrevStep}
+                      >
+                        <FontAwesomeIcon
+                          icon={faChevronLeft}
+                          aria-hidden="true"
+                        />
+                        <span>Previous</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="step-nav-btn primary"
+                        onClick={handleStartCooking}
+                      >
+                        <FontAwesomeIcon
+                          icon={faRotateRight}
+                          aria-hidden="true"
+                        />
+                        <span>Cook Again</span>
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="cooking-controls">
+                    <button
+                      type="button"
+                      className="step-nav-btn secondary"
+                      onClick={handlePrevStep}
+                      disabled={activeStep === 0}
+                    >
+                      <FontAwesomeIcon
+                        icon={faChevronLeft}
+                        aria-hidden="true"
+                      />
+                      <span>Previous</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="step-nav-btn primary"
+                      onClick={handleNextStep}
+                    >
+                      <span>
+                        {activeStep + 1 < totalSteps
+                          ? "Next Step"
+                          : "Finish Cooking"}
+                      </span>
+                      <FontAwesomeIcon
+                        icon={
+                          activeStep + 1 < totalSteps
+                            ? faChevronRight
+                            : faCheck
+                        }
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
             <ol className="timeline-steps">
-              {recipe.steps.map((step, index) => (
-                <li
-                  key={step}
-                  className={
-                    activeStep === index
-                      ? "timeline-item active"
-                      : "timeline-item"
-                  }
-                  onClick={() => setActiveStep(index)}
-                >
-                  <span className="step-circle">{index + 1}</span>
-                  <p>{step}</p>
-                </li>
-              ))}
+              {recipe.steps.map((step, index) => {
+                const isDone = cookingDone || (isCooking && index < activeStep);
+                const isCurrent = !cookingDone && activeStep === index;
+
+                return (
+                  <li
+                    key={step}
+                    className={
+                      isCurrent
+                        ? "timeline-item active"
+                        : isDone
+                          ? "timeline-item done"
+                          : "timeline-item"
+                    }
+                    onClick={() => handleSelectStep(index)}
+                  >
+                    <span className="step-circle">
+                      {isDone ? (
+                        <FontAwesomeIcon icon={faCheck} aria-hidden="true" />
+                      ) : (
+                        index + 1
+                      )}
+                    </span>
+                    <p>{step}</p>
+                  </li>
+                );
+              })}
             </ol>
 
             {recipe.tip && (
